@@ -266,7 +266,140 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
 }
 /* The focus ring on every login button is drawn in currentColor - black, since
    all of them carry black text - and lands on the card, where it reads
-   2.1-2.7:1. The mint accent reads 6.6:1 or better there. */
+   2.1-2.7:1. The mint accent reads 6.6:1 or better there. The core
+   stylesheet also sets outline:none, so the full shorthand is needed for
+   a ring to render at all for keyboard users. */
 :root #loginPage button.emby-button:focus-visible {
-    outline-color: var(--primary-accent-color) !important;
+    outline: 2px solid var(--primary-accent-color) !important;
+    outline-offset: 2px;
+}
+
+/* =====================================================================
+   Contrast fixes from the 2026-12-19 live audit
+   Home cards use the classic emby overlay (styled above, the reference
+   look). Library grid cards build the same overlay from MUI components,
+   so the MUI variant needs its own rules to match home.
+
+   1. Library (MUI) overlay icons. The palette's white disc applies to
+      those buttons (they carry .cardOverlayButton), but the dark-icon
+      rules above only match the classic icon spans, so the MUI SVGs kept
+      their core colours on the white disc: play mint (1.2:1),
+      check/more/favourite rgba(255,255,255,0.76) (1.0-1.08:1). Same dark
+      palette as home: #181818 for play/more, #4b514b for unplayed check.
+
+   2. Filled favourited heart. The theme's icon font ("Jellyfish Icons")
+      draws the SAME outline glyph (U+E87E) for both favourite codepoints
+      - verified pixel-identical with content overridden to U+E87D - so
+      the glyph cannot be swapped through the font. The heart is instead
+      drawn with an SVG mask sized from currentColor:
+        - classic overlay favourited heart: red fill (palette #a03a3a),
+        - MUI favourited heart (FavoriteIcon + MuiSvgIcon-colorError):
+          same red fill,
+        - MUI unfavourited heart: outline, same grey #4b514b as home,
+        - classic unfavourited heart (grey outline) is untouched.
+      The MUI played check ALSO carries MuiSvgIcon-colorError on this
+      build, so the heart mask is keyed to FavoriteIcon; the played tick
+      keeps its glyph and gets home's played green (#276b2c) instead of
+      the raw error red.
+
+   3. Library overlay disc sizes. Both variants take the 2.5em disc rule
+      (and the fab's -1.25em centring margin) against each button's OWN
+      font-size, and both fabs carry the same scale(1.4) - the variants
+      differ only in font-size: home row buttons compute 0.88em of the
+      card's 14.88px root (32.7px discs) while the MUI library buttons
+      ship fixed rem sizes (1.125 / 1.5rem -> 41.8 / 55.8px discs). The
+      MUI buttons get home's font-size instead of pinned pixels, so the
+      discs, gaps and fab geometry track the card exactly like home at
+      every viewport.
+
+   4. Settings helper texts render rgba(255,255,255,0.7) on the dark
+      green page: 4.16-4.43:1, below the 4.5:1 body-text threshold.
+      Alpha 0.8 composites to about 9:1 over the same background.
+
+   Dropped: a Theme-select override. Natural state measured white text on
+   the same rgba(255,255,255,0.125) glass fill as the sibling selects
+   (consistent and passing); a dark fill broke the look.
+
+   Note: a newer upstream theme.css revision hides the watched/favourite
+   overlay buttons entirely; if it ever loads, rules 1-3 stop matching
+   and stay harmless.
+   ===================================================================== */
+
+/* -- 1. Library (MUI) overlay icons: dark icons on the palette disc -- */
+:root .cardOverlayButton .MuiSvgIcon-root {
+    color: #181818 !important;
+}
+:root .cardOverlayButton svg[data-testid="CheckIcon"] {
+    color: #4b514b !important;
+}
+
+/* -- 2. Hearts drawn with SVG masks (font-independent) -- */
+/* Filled heart path (Material "favorite"), coloured by currentColor. */
+:root .cardOverlayButton .cardOverlayButtonIcon.ratingbutton-icon-withrating::before {
+    content: "" !important;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* MUI favourited heart: hide the built-in path, draw the same fill.
+   Scoped to the favourite icon - this build also tags the PLAYED check
+   with MuiSvgIcon-colorError, which turned the watched tick into a red
+   heart when the mask was keyed on that class alone. */
+:root .cardOverlayButton svg[data-testid="FavoriteIcon"].MuiSvgIcon-colorError {
+    color: #a03a3a !important;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root .cardOverlayButton svg[data-testid="FavoriteIcon"].MuiSvgIcon-colorError path {
+    visibility: hidden;
+}
+/* MUI played check: this build tags it with the same colorError class as
+   the favourited heart, but it keeps its tick glyph - home re-inks its
+   played tick to this green, so the watched state matches home and stays
+   distinct from the red favourite heart. */
+:root .cardOverlayButton svg[data-testid="CheckIcon"].MuiSvgIcon-colorError {
+    color: #276b2c !important;
+}
+/* MUI unfavourited heart: outline glyph, same grey as home. */
+:root .cardOverlayButton svg[data-testid="FavoriteIcon"]:not(.MuiSvgIcon-colorError) {
+    color: #4b514b !important;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root .cardOverlayButton svg[data-testid="FavoriteIcon"]:not(.MuiSvgIcon-colorError) path {
+    visibility: hidden;
+}
+
+/* -- 3. Library overlay disc sizes, unified with home -- */
+/* No pixel pins: the 2.5em disc rule and the fab's -1.25em centring
+   margin already apply to the MUI buttons, so only their font-size (and
+   the MUI group chrome) needs normalising to home's. */
+:root .cardOverlayContainer .MuiButtonGroup-root {
+    border: 0 !important;
+    background: transparent !important;
+}
+:root .cardOverlayContainer .MuiButtonGroup-root .MuiButtonBase-root {
+    border: 0 !important; /* MUI outlined-group seams across the discs */
+    font-size: 0.88em !important; /* home row buttons: 0.88em of the card root */
+    padding: 0 !important;
+}
+:root .cardOverlayContainer .MuiButtonGroup-root .MuiButtonBase-root::before,
+:root .cardOverlayContainer .MuiButtonGroup-root .MuiButtonBase-root::after {
+    display: none !important;
+}
+:root .cardOverlayContainer .MuiButtonGroup-root .MuiButtonBase-root .MuiSvgIcon-root {
+    font-size: inherit !important; /* home row glyphs = button font-size */
+}
+:root .cardOverlayButton.cardOverlayFab-primary.MuiIconButton-root .MuiSvgIcon-root {
+    font-size: inherit !important; /* home fab glyph = fab font-size (19.344px) */
+}
+
+/* -- 4. Settings helper text -- */
+:root .MuiFormHelperText-root {
+    color: rgba(255, 255, 255, 0.8) !important;
 }
