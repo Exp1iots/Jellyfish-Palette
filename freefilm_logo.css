@@ -1,6 +1,6 @@
 /* Replace Logo with Freefilm logo, this should be the last line in CSS */
 :root {
-    --logo: url("https://cdn.jsdelivr.net/gh/n00bcodr/jellyfish/logos/freefilm_logo.png");
+    --logo: url("https://cdn.jsdelivr.net/gh/n00bcodr/jellyfish/logos/freefilm-logo-640x271.png");
 }
 
 .pageTitleWithDefaultLogo {
