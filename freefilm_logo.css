@@ -1,7 +1,7 @@
 /* Replace Logo with Freefilm logo. :root:root out-specifies the palette's
    plain :root --logo, so this wins no matter where it sits in the imports. */
 :root:root {
-    --logo: url("https://cdn.jsdelivr.net/gh/Exp1iots/Jellyfish-Palette/freefilm-logo-640x271.png");
+    --logo: url("https://cdn.jsdelivr.net/gh/Exp1iots/Jellyfish-Palette/assets/final/freefilm-logo.png");
 }
 
 .pageTitleWithDefaultLogo {
