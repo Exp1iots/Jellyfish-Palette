@@ -221,3 +221,39 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
     background: rgba(0, 0, 0, 0.8) !important;
     opacity: 1 !important;
 }
+
+/* -- Checked checkbox ticks -- */
+/* Core paints the tick icon white (.checkboxIcon { color: #fff }) while the
+   theme fills the checked box with the mint accent (Primary Accent
+   Backgrounds rule in theme.css). White on mint measures 1.2:1, so the tick -
+   the only indicator of the checked state, e.g. on the login page's Remember
+   me - is nearly invisible. Black on the same opaque mint fill is 17.9:1. */
+:root .emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon {
+    color: var(--text-color) !important;
+}
+
+/* -- Login page (loginpage.css, pulled in by theme.css) -- */
+/* The Sign In / Cancel buttons are 66%-alpha fills over the glass card, which
+   sits on the blurred, half-brightness backdrop photo. Measured against that
+   photo, black text on the translucent red Cancel fill reads 3.2-3.6:1, and
+   the hover state's white on solid green reads 3.1:1. Opaque fills in the same
+   hues make both buttons backdrop-independent: black text holds 6.7:1 on the
+   green and 4.6:1 on the red in every state. */
+:root #loginPage button.emby-button[type="submit"],
+:root #loginPage button.emby-button[type="submit"]:hover,
+:root #loginPage button.emby-button[type="submit"]:focus {
+    background-color: #28a745 !important;
+    color: var(--text-color) !important;
+}
+:root #loginPage button.emby-button[type="button"].btnCancel,
+:root #loginPage button.emby-button[type="button"].btnCancel:hover,
+:root #loginPage button.emby-button[type="button"].btnCancel:focus {
+    background-color: #dc3545 !important;
+    color: var(--text-color) !important;
+}
+/* The focus ring on every login button is drawn in currentColor - black, since
+   all of them carry black text - and lands on the card, where it reads
+   2.1-2.7:1. The mint accent reads 6.6:1 or better there. */
+:root #loginPage button.emby-button:focus-visible {
+    outline-color: var(--primary-accent-color) !important;
+}
