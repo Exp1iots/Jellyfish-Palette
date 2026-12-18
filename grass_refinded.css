@@ -222,6 +222,19 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
     opacity: 1 !important;
 }
 
+/* -- Toast notifications -- */
+/* theme.css paints toasts translucent (10%-alpha accent over a blur of
+   whatever is behind) and leans on a black text-shadow for readability. On
+   the login page's error toast ("Invalid username or password") that reads
+   2.2:1 - white text over the bright photo showing through - and the shadow
+   does not count. An opaque dark fill holds white text at 12.6:1 over the
+   worst possible page (white behind), so the shadow goes too. */
+:root .toast.toastVisible {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    color: #ffffff !important;
+    text-shadow: none;
+}
+
 /* -- Checked checkbox ticks -- */
 /* Core paints the tick icon white (.checkboxIcon { color: #fff }) while the
    theme fills the checked box with the mint accent (Primary Accent
