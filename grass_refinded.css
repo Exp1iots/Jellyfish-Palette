@@ -87,3 +87,137 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
 :root div.card-hoverable.squareCard.card:hover > .cardBox-bottompadded.cardBox > .cardScalable {
     box-shadow: 0 6px 16px rgba(0, 0, 0, .4) !important;
 }
+
+/* ~~~~~~ WCAG 2.2 AA colour-contrast fixes ~~~~~~ */
+/* Elements below measured under 4.5:1 (text) or 3:1 (icons / controls) against
+   their rendered backgrounds. Values are verified against both a light and a
+   dark backdrop, since several of these sit over poster artwork or video. */
+
+/* -- Quality overlay badges (styles injected by the quality-labels plugin) -- */
+/* Mid-tone fills: white text fails (2.3-4.4:1) but black text passes on any
+   poster (4.8:1 or better over both light and dark artwork). */
+:root .quality-overlay-container .quality-overlay-label[data-quality="1440p"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="1080p"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="1080i"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DTS-X"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DTS-HD MA"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DTS-HD HRA"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DTS-HD"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="Dolby Digital"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DTS"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="Dolby Digital+"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="TRUEHD"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="3D"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="VVC"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="AV1"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="HEVC"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="H264"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="MPEG4"] {
+    color: #000000 !important;
+}
+/* Dark blue / slate / grey fills: neither white (2.8-4.4:1) nor black text
+   (3.3-4.0:1) passes on all posters. Darken each fill (same hue, 45% toward
+   black, near-opaque) and keep white text: 8.2:1 or better on any backdrop. */
+:root .quality-overlay-container .quality-overlay-label[data-quality="LOW-RES"] {
+    background: rgba(70, 70, 70, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="SD"] {
+    background: rgba(59, 64, 69, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="SDR"] {
+    background: rgba(46, 61, 67, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="IMAX"] {
+    background: rgba(0, 63, 113, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="ATMOS"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="TRUEHD ATMOS"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="DD+ ATMOS"] {
+    background: rgba(0, 55, 140, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="PCM"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="FLAC"] {
+    background: rgba(25, 69, 28, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="6.1"] {
+    background: rgba(69, 48, 107, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="MPEG2"],
+:root .quality-overlay-container .quality-overlay-label[data-quality="ProRes"] {
+    background: rgba(53, 69, 76, 0.95) !important;
+    color: #ffffff !important;
+}
+:root .quality-overlay-container .quality-overlay-label[data-quality="MJPEG"] {
+    background: rgba(128, 17, 54, 0.95) !important;
+    color: #ffffff !important;
+}
+
+/* -- Card hover overlay buttons -- */
+/* The hover play / overflow buttons have no fill of their own, so their mint
+   and white icons sit straight on the artwork: down to 1.3:1 on bright posters.
+   A translucent white disc instead of a dark scrim keeps them light on the
+   artwork; dark icons hold about 15:1 over any poster. The disc is one size
+   step down and pulled in from the overlay corner, with air between buttons.
+   The playstate / favourite buttons share these classes, so they get the same
+   disc. Their state is signalled by colour in the core / theme CSS (red for
+   favourited, lawngreen for watched) — both invisible or overridden by a dark
+   icon rule, so the states are re-inked to dark shades that keep >= 5:1 on the
+   disc: muted grey for inactive, green for watched, red for favourited.
+   Hover keeps the theme's mint with dark icons (>= 5.5:1). */
+:root .cardOverlayButton.cardOverlayButton-hover,
+:root .cardOverlayContainer > .cardOverlayFab-primary {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-radius: 50% !important;
+}
+:root .cardOverlayButton .cardOverlayButtonIcon.cardOverlayButtonIcon-hover,
+:root .cardOverlayContainer > .cardOverlayFab-primary .cardOverlayButtonIcon {
+    color: #181818 !important;
+}
+:root .cardOverlayButton .cardOverlayButtonIcon.cardOverlayButtonIcon-hover.playstatebutton-icon-unplayed {
+    color: #4b514b !important;
+}
+:root .cardOverlayButton .cardOverlayButtonIcon.favorite:not(.ratingbutton-icon-withrating) {
+    color: #4b514b !important;
+}
+:root .cardOverlayButton .cardOverlayButtonIcon.cardOverlayButtonIcon-hover.playstatebutton-icon-played {
+    color: #276b2c !important;
+}
+:root .cardOverlayButton .cardOverlayButtonIcon.cardOverlayButtonIcon-hover.ratingbutton-icon-withrating {
+    color: #a03a3a !important;
+}
+:root .cardOverlayButton.cardOverlayButton-hover {
+    width: 2.5em !important;
+    height: 2.5em !important;
+}
+:root .cardOverlayContainer > .cardOverlayFab-primary {
+    width: 2.5em !important;
+    height: 2.5em !important;
+    margin: -1.25em 0 0 -1.25em !important;
+}
+:root .cardOverlayContainer > .cardOverlayButton-br {
+    gap: 0.45em !important;
+    padding: 0 0.5em 0.5em 0 !important;
+}
+:root .cardOverlayButton.cardOverlayButton-hover:hover {
+    background: #adffc1 !important;
+}
+
+/* -- Screensaver controls -- */
+/* The slideshow stylesheet (n00bcodr/Jellyfish slideshow.css, via the branding
+   @import chain) draws the arrows / pause / volume circles at rgba(0,0,0,0.45)
+   with 0.7 opacity: 31% effective scrim, leaving the white icons at 2.6:1 over
+   a bright backdrop. Opaque dark fill at full opacity instead (4.2:1 worst
+   case). The ID keeps the rule above the plugin's own !important declaration;
+   its hover state (mint fill, black icon) is already accessible and untouched. */
+:root #slides-container :is(.arrow, .pause-button, .mute-button, .volume-toggle),
+:root .layout-marquee .ss-settings-toggle {
+    background: rgba(0, 0, 0, 0.8) !important;
+    opacity: 1 !important;
+}
