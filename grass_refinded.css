@@ -1,5 +1,5 @@
 /* Jellyfish Green Pastel Theme, refined
-   Base: grass.css, unchanged except the footer message (emoji removed).
+   Base: grass.css, unchanged.
    Surfaces, blur and corner radius come from theme.css, as with the stock palette.
    The rules after the variable block lower the glow and gloss that theme.css adds.
    The :root prefix and :root:root win on specificity, so load order does not matter. */
@@ -19,7 +19,7 @@
     --header-background-color: #ffffff6e; /* This is header and tabs background */
     --logo: url("https://cdn.jsdelivr.net/gh/n00bcodr/jellyfish/logos/jellyfish.png");
     --background-image: url(https://cdn.jsdelivr.net/gh/n00bcodr/Jellyfish/colors/images/grass.jpg);
-    --footer-message: "";
+    --footer-message: "🍃 Greener the screen, sharper the scene!";
 
     /* Alternate accents */
     --primary-alt1: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 1);
@@ -86,11 +86,4 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
 :root div.groupedCard.card-hoverable.overflowSquareCard.card:hover > .cardBox-bottompadded.cardBox > .cardScalable,
 :root div.card-hoverable.squareCard.card:hover > .cardBox-bottompadded.cardBox > .cardScalable {
     box-shadow: 0 6px 16px rgba(0, 0, 0, .4) !important;
-}
-
-/* ~~~~~~ Emoji ~~~~~~ */
-/* theme.css draws a book pictograph (U+1F56E) on the Read button of book items.
-   The label "Read" stays. */
-:root .mainDetailButtons:has(button.btnPlaystate[data-type="Book"]) .detailButton-icon.play_arrow.material-icons:after {
-    content: "" !important;
 }
