@@ -1,0 +1,27 @@
+/* Removes the emoji that the Jellyfish theme and palettes add.
+   Import it after theme.css and the palette. */
+
+/* Footer message on the login page (set by the palette variable) */
+:root:root {
+    --footer-message: "";
+}
+
+/* Book pictograph (U+1F56E) on the Read button of book items. The label "Read" stays. */
+:root .mainDetailButtons:has(button.btnPlaystate[data-type="Book"]) .detailButton-icon.play_arrow.material-icons:after {
+    content: "" !important;
+}
+
+/* Login page labels from loginpage.css. The theme hides the stock text with font-size: 0
+   and draws new text with ::after, so only the content value changes. */
+:root #loginPage .checkboxLabel::after {
+    content: "Remember me";
+}
+:root #loginPage button.emby-button[type="submit"] span::after {
+    content: "Sign in" !important;
+}
+:root #loginPage button.emby-button[type="button"].btnCancel span::after {
+    content: "Cancel" !important;
+}
+:root #loginPage button.emby-button[type="button"].btnQuick span::after {
+    content: "Quick Connect" !important;
+}
