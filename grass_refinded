@@ -1,0 +1,96 @@
+/* Jellyfish Green Pastel Theme, refined
+   Base: grass.css, unchanged except the footer message (emoji removed).
+   Surfaces, blur and corner radius come from theme.css, as with the stock palette.
+   The rules after the variable block lower the glow and gloss that theme.css adds.
+   The :root prefix and :root:root win on specificity, so load order does not matter. */
+:root {
+    --primary-r: 173;
+    --primary-g: 255;
+    --primary-b: 193;
+    --primary-accent-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 1.0);
+    --secondary-accent-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.6);
+    --primary-background-transparent: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.1);
+    --secondary-background-transparent: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.2);
+    --primary-background-color: #000000; /* Main background */
+    --secondary-background-color: #181818; /* Drawer, cards, dialogs */
+    --tertiary-background-color: #252525; /* Popovers */
+    --alt-accent-color: #ffffff20;
+    --text-color: #000000;
+    --header-background-color: #ffffff6e; /* This is header and tabs background */
+    --logo: url("https://cdn.jsdelivr.net/gh/n00bcodr/jellyfish/logos/jellyfish.png");
+    --background-image: url(https://cdn.jsdelivr.net/gh/n00bcodr/Jellyfish/colors/images/grass.jpg);
+    --footer-message: "";
+
+    /* Alternate accents */
+    --primary-alt1: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 1);
+    --primary-alt2: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 0.85);
+    --primary-alt3: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 0.7);
+    --primary-alt4: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 0.55);
+    --primary-alt5: rgba(calc(var(--primary-r) - 30), calc(var(--primary-g) - 30), calc(var(--primary-b) - 30), 0.4);
+}
+
+/* ~~~~~~ Top bar: no sheen, lighter shadow, a faint top edge ~~~~~~ */
+:root:root {
+    --bar-sheen: none;
+    --bar-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .3);
+}
+/* theme.css saturates the bar backdrop by 1.6. Lowered to 1.2. */
+body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoOsdPage)) {
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(1.2);
+    backdrop-filter: blur(var(--blur)) saturate(1.2);
+}
+/* Active header tab: the glow under the underline is removed, the underline stays */
+:root body:not(.dashboardDocument) header .MuiToolbar-root .MuiButton-textPrimary.MuiButton-colorPrimary::after {
+    box-shadow: none;
+}
+
+/* ~~~~~~ Buttons: solid accent, no white gloss, no accent glow, no lift ~~~~~~ */
+:root .MuiToolbar-root .MuiButtonGroup-contained,
+:root .MuiToolbar-root .MuiButtonGroup-contained:hover {
+    box-shadow: none;
+    transform: none;
+}
+:root .MuiToolbar-root .MuiButtonGroup-contained .MuiButton-root,
+:root .MuiToolbar-root .MuiButton-contained:not(.MuiButtonGroup-grouped) {
+    background: var(--primary-accent-color) !important;
+}
+:root .MuiToolbar-root .MuiButton-contained:not(.MuiButtonGroup-grouped),
+:root .MuiToolbar-root .MuiButton-contained:not(.MuiButtonGroup-grouped):hover {
+    box-shadow: none;
+    transform: none;
+}
+:root #editItemMetadataPage .btnHeaderSave,
+:root #editItemMetadataPage .btnHeaderSave:hover,
+:root button.emby-tab-button.guide-date-tab-button.emby-tab-button-active.emby-button {
+    box-shadow: none;
+}
+:root .fab,
+:root .raised,
+:root .fab:hover,
+:root .raised:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .3) !important;
+}
+:root .userPreferencesPage .button-submit,
+:root #userProfilePage .button-submit,
+:root #displayPreferencesPage form button[type="submit"] {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+:root .skip-button:hover,
+:root .layout-mobile .skip-button,
+:root #skipIntro .btnSkipIntro:hover {
+    box-shadow: none !important;
+}
+
+/* ~~~~~~ Card hover: keep the accent outline, drop the accent glow, lighter shadow ~~~~~~ */
+:root div.card-withuserdata.card-hoverable.card:hover > .cardBox-bottompadded.cardBox > .cardScalable,
+:root div.groupedCard.card-hoverable.overflowSquareCard.card:hover > .cardBox-bottompadded.cardBox > .cardScalable,
+:root div.card-hoverable.squareCard.card:hover > .cardBox-bottompadded.cardBox > .cardScalable {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .4) !important;
+}
+
+/* ~~~~~~ Emoji ~~~~~~ */
+/* theme.css draws a book pictograph (U+1F56E) on the Read button of book items.
+   The label "Read" stays. */
+:root .mainDetailButtons:has(button.btnPlaystate[data-type="Book"]) .detailButton-icon.play_arrow.material-icons:after {
+    content: "" !important;
+}
