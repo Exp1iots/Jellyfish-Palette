@@ -403,3 +403,25 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
 :root .MuiFormHelperText-root {
     color: rgba(255, 255, 255, 0.8) !important;
 }
+
+/* ~~~~~~ Watched tick (played indicator): flat badge, no emoji gloss ~~~~~~ */
+/* The Jellyfish add-on indicators.css (imported after theme.css) redraws every
+   card indicator as a corner-hugging sticker: a green gradient, two opposite
+   square corners (leaf silhouette), a dark drop shadow plus an inset white
+   gloss and a 1px outline. On the watched tick that reads as an emoji. This
+   restyles it as a flat badge: the theme's own solid green (theme.css paints
+   #3fae4a before indicators.css re-gradients it), even corners, one soft
+   shadow. The (0,5,0) selectors beat indicators.css' highest branch
+   (.indicator:not(...)....playedIndicator, 0,4,0), so load order does not
+   matter. The radius scales with the theme's --indicator-size token: 7.2px at
+   the 30px library size, 3.8px on 16px list rows. The white check glyph inside
+   is untouched (theme.css already pins its size and fill). */
+:root .card .cardIndicators .playedIndicator.indicator,
+:root .listItem .listItemIndicators .playedIndicator.indicator,
+:root .cardIndicators .playedIndicator,
+:root .listItemIndicators .playedIndicator {
+    background: #3fae4a !important;
+    border-radius: calc(var(--indicator-size, 30px) * .24) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5) !important;
+    border: none !important;
+}
