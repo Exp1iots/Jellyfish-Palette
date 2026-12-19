@@ -170,11 +170,19 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
    favourited, lawngreen for watched) — both invisible or overridden by a dark
    icon rule, so the states are re-inked to dark shades that keep >= 5:1 on the
    disc: muted grey for inactive, green for watched, red for favourited.
-   Hover keeps the theme's mint with dark icons (>= 5.5:1). */
+   Hover keeps the theme's mint with dark icons (>= 5.5:1).
+   The disc itself is defined against the poster: at 0.85 it rendered about
+   #e1e3e1 over bright artwork - 1.02:1 against the lightest backdrop pixels
+   on Kiss the Girls, so the buttons vanished until hovered. The fill goes
+   to 0.93 (near-solid on every poster measured, dark ones included) and a
+   2px inset ring supplies the boundary from the disc's own fill, so it is
+   backdrop-independent; 1px antialiases away to 1.7-2.7:1. Disc-vs-ring
+   measures 3.3-3.6:1 on every poster tested. */
 :root .cardOverlayButton.cardOverlayButton-hover,
 :root .cardOverlayContainer > .cardOverlayFab-primary {
-    background: rgba(255, 255, 255, 0.85) !important;
+    background: rgba(255, 255, 255, 0.93) !important;
     border-radius: 50% !important;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.45) !important;
 }
 :root .cardOverlayButton .cardOverlayButtonIcon.cardOverlayButtonIcon-hover,
 :root .cardOverlayContainer > .cardOverlayFab-primary .cardOverlayButtonIcon {
