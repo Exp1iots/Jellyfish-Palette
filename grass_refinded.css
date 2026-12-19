@@ -413,15 +413,28 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
    #3fae4a before indicators.css re-gradients it), even corners, one soft
    shadow. The (0,5,0) selectors beat indicators.css' highest branch
    (.indicator:not(...)....playedIndicator, 0,4,0), so load order does not
-   matter. The radius scales with the theme's --indicator-size token: 7.2px at
-   the 30px library size, 3.8px on 16px list rows. The white check glyph inside
-   is untouched (theme.css already pins its size and fill). */
+   matter. The badge is 85% of the theme's --indicator-size token (25.5px on
+   the 30px desktop grid, 13.6px on 16px list rows, 34px on the 40px token),
+   the radius keeps the theme's .24 badge ratio (6.12px desktop), and the
+   check inside is re-pinned to .62 of the scaled badge (the theme pins it to
+   .62 of the unshrunk token). User-approved via per-user override testing
+   (watched_tick_fixes.css staging flow, 2026-12-19). */
 :root .card .cardIndicators .playedIndicator.indicator,
 :root .listItem .listItemIndicators .playedIndicator.indicator,
 :root .cardIndicators .playedIndicator,
 :root .listItemIndicators .playedIndicator {
+    width: calc(var(--indicator-size, 30px) * .85) !important;
+    height: calc(var(--indicator-size, 30px) * .85) !important;
+    min-width: calc(var(--indicator-size, 30px) * .85) !important;
     background: #3fae4a !important;
-    border-radius: calc(var(--indicator-size, 30px) * .24) !important;
+    border-radius: calc(var(--indicator-size, 30px) * .85 * .24) !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .5) !important;
     border: none !important;
+}
+/* The check inside shrinks with the badge: the theme pins it to .62 of the
+   (unshrunk) token, so it must be re-pinned to .62 of the scaled badge. */
+:root .playedIndicator .indicatorIcon {
+    width: calc(var(--indicator-size, 30px) * .527) !important;
+    height: calc(var(--indicator-size, 30px) * .527) !important;
+    font-size: calc(var(--indicator-size, 30px) * .527) !important;
 }
