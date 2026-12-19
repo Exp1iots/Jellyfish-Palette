@@ -438,3 +438,4 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root:not(:has(~ * #videoO
     height: calc(var(--indicator-size, 30px) * .527) !important;
     font-size: calc(var(--indicator-size, 30px) * .527) !important;
 }
+
